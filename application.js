@@ -11,7 +11,7 @@ $(function () {
     }
 
     $.ajax({
-      url: "https://live.jaygreentree.codes/v1/events/current",
+      url: "https://live.jaygreentree.codes/api/v1/events/current",
       success: function (data) {
         $('#churchonline_counter').show();
 
