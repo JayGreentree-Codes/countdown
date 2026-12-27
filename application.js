@@ -15,14 +15,23 @@ $(function () {
       success: function (data) {
         $('#churchonline_counter').show();
 
-        if (typeof(data.event.timestamp) !== "undefined") {
+        // 1. Check the boolean is_live property instead of current_timestamp
+        if (data.is_live === true) {
           goLive();
         }
-        else if (typeof(data.next.timestamp) !== "undefined") {
-          $("#churchonline_counter .title").html(data.next.title);
-          $("#churchonline_counter .description").html(data.next.description);
+        // 2. Check inside data.event for the timestamp
+        else if (data.event && typeof(data.event.timestamp) !== "undefined") {
+          // 3. Map to data.event.title and handle the missing description
+          $("#churchonline_counter .title").html(data.event.title);
+          $("#churchonline_counter .description").html(data.event.description || "");
 
-          var seconds_till = data.next_timestamp - (new Date().getTime() / 1000);
+          var seconds_till = data.event.timestamp - (new Date().getTime() / 1000);
+
+          // Prevent negative numbers if the event time has just passed
+          if (seconds_till <= 0) {
+            goLive();
+            return;
+          }
 
           days = Math.floor(seconds_till / 86400);
           hours = Math.floor((seconds_till % 86400) / 3600);
