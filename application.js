@@ -15,12 +15,12 @@ $(function () {
       success: function (data) {
         $('#churchonline_counter').show();
 
-        if (typeof(data.current_timestamp) !== "undefined") {
+        if (typeof(data.event.timestamp) !== "undefined") {
           goLive();
         }
-        else if (typeof(data.next_timestamp) !== "undefined") {
-          $("#churchonline_counter .title").html(data.next_title);
-          $("#churchonline_counter .description").html(data.next_description);
+        else if (typeof(data.next.timestamp) !== "undefined") {
+          $("#churchonline_counter .title").html(data.next.title);
+          $("#churchonline_counter .description").html(data.next.description);
 
           var seconds_till = data.next_timestamp - (new Date().getTime() / 1000);
 
